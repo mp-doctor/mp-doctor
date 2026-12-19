@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check
+      - run: pnpm run lint
+      - run: pnpm run typecheck
+      - run: pnpm run compat:check
+      - run: pnpm run docs:build
+      - run: pnpm run typecheck:dist
+      - run: pnpm run pack:check
+      - run: pnpm --filter "./playground/*" run check
+
+  test:
+    runs-on: ${{ matrix.os }}
+    needs: [check]
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22.x, 24.x, 26.x]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run test
+      - name: Test HTML reports in Chromium
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '24.x'
+        run: |
+          pnpm --filter @mp-doctor/reporter exec playwright install --with-deps --only-shell chromium
+          pnpm run test:browser
+
+  mini-program:
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/mp-doctor.yml
+    with:
+      out-dir: playground/wechat/build
+      allow-missing-base: true

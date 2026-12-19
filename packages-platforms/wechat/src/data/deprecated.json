@@ -1,0 +1,160 @@
+{
+  "createMapContext().translateMarker": {
+    "since": "3.11.2",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/map/MapContext.translateMarker.html",
+    "replacements": ["MapContext.moveAlong"]
+  },
+  "base64ToArrayBuffer": {
+    "since": "2.4.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/base/wx.base64ToArrayBuffer.html",
+    "replacements": []
+  },
+  "getSystemInfoSync": {
+    "since": "2.20.1",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSystemInfoSync.html",
+    "replacements": [
+      "wx.getSystemSetting",
+      "wx.getAppAuthorizeSetting",
+      "wx.getDeviceInfo",
+      "wx.getWindowInfo",
+      "wx.getAppBaseInfo"
+    ]
+  },
+  "createAudioContext": {
+    "since": "1.6.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.createAudioContext.html",
+    "replacements": ["wx.createInnerAudioContext"]
+  },
+  "createCanvasContext": {
+    "since": "2.9.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/canvas/wx.createCanvasContext.html",
+    "replacements": ["Canvas"]
+  },
+  "arrayBufferToBase64": {
+    "since": "2.4.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/base/wx.arrayBufferToBase64.html",
+    "replacements": []
+  },
+  "chooseImage": {
+    "since": "2.21.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.chooseImage.html",
+    "replacements": ["wx.chooseMedia"]
+  },
+  "chooseVideo": {
+    "since": "2.21.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseVideo.html",
+    "replacements": ["wx.chooseMedia"]
+  },
+  "getBackgroundAudioPlayerState": {
+    "since": "1.2.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.getBackgroundAudioPlayerState.html",
+    "replacements": ["wx.getBackgroundAudioManager"]
+  },
+  "getShareInfo": {
+    "since": "2.17.3",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.getShareInfo.html",
+    "replacements": ["wx.getGroupEnterInfo"]
+  },
+  "getSystemInfo": {
+    "since": "2.20.1",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSystemInfo.html",
+    "replacements": [
+      "wx.getSystemSetting",
+      "wx.getAppAuthorizeSetting",
+      "wx.getDeviceInfo",
+      "wx.getWindowInfo",
+      "wx.getAppBaseInfo"
+    ]
+  },
+  "getSystemInfoAsync": {
+    "since": "2.20.1",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSystemInfoAsync.html",
+    "replacements": [
+      "wx.getSystemSetting",
+      "wx.getAppAuthorizeSetting",
+      "wx.getDeviceInfo",
+      "wx.getWindowInfo",
+      "wx.getAppBaseInfo"
+    ]
+  },
+  "onBackgroundAudioPause": {
+    "since": "1.2.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.onBackgroundAudioPause.html",
+    "replacements": ["wx.getBackgroundAudioManager"]
+  },
+  "onBackgroundAudioPlay": {
+    "since": "1.2.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.onBackgroundAudioPlay.html",
+    "replacements": ["wx.getBackgroundAudioManager"]
+  },
+  "onBackgroundAudioStop": {
+    "since": "1.2.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.onBackgroundAudioStop.html",
+    "replacements": ["wx.getBackgroundAudioManager"]
+  },
+  "pauseBackgroundAudio": {
+    "since": "1.2.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.pauseBackgroundAudio.html",
+    "replacements": ["wx.getBackgroundAudioManager"]
+  },
+  "pauseVoice": {
+    "since": "1.6.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.pauseVoice.html",
+    "replacements": ["wx.createInnerAudioContext"]
+  },
+  "playBackgroundAudio": {
+    "since": "1.2.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.playBackgroundAudio.html",
+    "replacements": ["wx.getBackgroundAudioManager"]
+  },
+  "playVoice": {
+    "since": "1.6.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.playVoice.html",
+    "replacements": ["wx.createInnerAudioContext"]
+  },
+  "reportAnalytics": {
+    "since": "2.31.1",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/data-analysis/wx.reportAnalytics.html",
+    "replacements": ["wx.reportEvent"]
+  },
+  "reportMonitor": {
+    "since": "2.31.1",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/data-analysis/wx.reportMonitor.html",
+    "replacements": ["wx.reportEvent"]
+  },
+  "seekBackgroundAudio": {
+    "since": "1.2.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.seekBackgroundAudio.html",
+    "replacements": ["wx.getBackgroundAudioManager"]
+  },
+  "setTopBarText": {
+    "since": "1.9.9",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/sticky/wx.setTopBarText.html",
+    "replacements": []
+  },
+  "setWindowSize": {
+    "since": "2.11.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.setWindowSize.html",
+    "replacements": []
+  },
+  "startRecord": {
+    "since": "1.6.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/recorder/wx.startRecord.html",
+    "replacements": ["wx.getRecorderManager"]
+  },
+  "stopBackgroundAudio": {
+    "since": "1.2.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.stopBackgroundAudio.html",
+    "replacements": ["wx.getBackgroundAudioManager"]
+  },
+  "stopRecord": {
+    "since": "1.6.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/recorder/wx.stopRecord.html",
+    "replacements": ["wx.getRecorderManager"]
+  },
+  "stopVoice": {
+    "since": "1.6.0",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.stopVoice.html",
+    "replacements": ["wx.createInnerAudioContext"]
+  }
+}

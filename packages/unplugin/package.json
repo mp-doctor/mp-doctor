@@ -1,0 +1,88 @@
+{
+  "name": "@mp-doctor/unplugin",
+  "version": "0.0.0",
+  "description": "Bundler integrations for MP Doctor.",
+  "homepage": "https://mp-doctor.ntnyq.dev",
+  "bugs": {
+    "url": "https://github.com/mp-doctor/mp-doctor/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "ntnyq",
+    "email": "ntnyq13@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mp-doctor/mp-doctor.git",
+    "directory": "packages/unplugin"
+  },
+  "files": [
+    "dist",
+    "README.zh-CN.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.mts",
+      "default": "./dist/vite.mjs"
+    },
+    "./webpack": {
+      "types": "./dist/webpack.d.mts",
+      "default": "./dist/webpack.mjs"
+    },
+    "./bun": {
+      "types": "./dist/bun.d.mts",
+      "default": "./dist/bun.mjs"
+    },
+    "./esbuild": {
+      "types": "./dist/esbuild.d.mts",
+      "default": "./dist/esbuild.mjs"
+    },
+    "./rspack": {
+      "types": "./dist/rspack.d.mts",
+      "default": "./dist/rspack.mjs"
+    },
+    "./rolldown": {
+      "types": "./dist/rolldown.d.mts",
+      "default": "./dist/rolldown.mjs"
+    },
+    "./rollup": {
+      "types": "./dist/rollup.d.mts",
+      "default": "./dist/rollup.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@mp-doctor/core": "workspace:*",
+    "@mp-doctor/platforms": "workspace:*",
+    "@mp-doctor/reporter": "workspace:*",
+    "@mp-doctor/types": "workspace:*",
+    "unplugin": "catalog:"
+  },
+  "devDependencies": {
+    "@rspack/core": "catalog:",
+    "@types/bun": "catalog:",
+    "esbuild": "catalog:",
+    "rolldown": "catalog:",
+    "rollup": "catalog:",
+    "vite": "catalog:",
+    "webpack": "catalog:"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

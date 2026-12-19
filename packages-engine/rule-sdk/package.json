@@ -1,0 +1,58 @@
+{
+  "name": "@mp-doctor/rule-sdk",
+  "version": "0.0.0",
+  "description": "Author and test MP Doctor rules, plugins and presets.",
+  "homepage": "https://mp-doctor.ntnyq.dev",
+  "bugs": {
+    "url": "https://github.com/mp-doctor/mp-doctor/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "ntnyq",
+    "email": "ntnyq13@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mp-doctor/mp-doctor.git",
+    "directory": "packages-engine/rule-sdk"
+  },
+  "files": [
+    "dist",
+    "README.zh-CN.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.mts",
+      "default": "./dist/testing.mjs"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.mts",
+      "default": "./dist/runtime.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@mp-doctor/types": "workspace:*",
+    "postcss": "catalog:",
+    "valibot": "catalog:",
+    "yuku": "catalog:"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

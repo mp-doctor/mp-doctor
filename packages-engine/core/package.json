@@ -1,0 +1,55 @@
+{
+  "name": "@mp-doctor/core",
+  "version": "0.0.0",
+  "description": "Platform-independent analysis engine for MP Doctor.",
+  "homepage": "https://mp-doctor.ntnyq.dev",
+  "bugs": {
+    "url": "https://github.com/mp-doctor/mp-doctor/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "ntnyq",
+    "email": "ntnyq13@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mp-doctor/mp-doctor.git",
+    "directory": "packages-engine/core"
+  },
+  "files": [
+    "dist",
+    "README.zh-CN.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@jridgewell/trace-mapping": "catalog:",
+    "@mdn/browser-compat-data": "catalog:",
+    "@mp-doctor/presets": "workspace:*",
+    "@mp-doctor/rule-sdk": "workspace:*",
+    "@mp-doctor/rules": "workspace:*",
+    "@mp-doctor/types": "workspace:*",
+    "browserslist": "catalog:",
+    "tinyglobby": "catalog:",
+    "valibot": "catalog:"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

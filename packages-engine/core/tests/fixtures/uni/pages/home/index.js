@@ -1,0 +1,1 @@
+"use strict";const t=require("../../common/vendor.js"),e={data:()=>({title:"Home"}),onLoad(){document.title=this.title}};const o=t._export_sfc(e,[["render",function(e,o,n,r,c,i){return{a:t.t(c.title)}}]]);wx.createPage(o);

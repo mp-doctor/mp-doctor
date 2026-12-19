@@ -1,0 +1,1 @@
+"use strict";const e=require("../../taro.js");function r(){return e.taroExports.useLoad(()=>wx.getWindowInfo()),e.jsxRuntimeExports.jsx(e.View,{children:"Home"})}require("../../babelHelpers.js");var o={};Page(e.createPageConfig(r,"pages/home/index",{root:{cn:[]}},o||{}));

@@ -1,0 +1,125 @@
+name: MP Doctor
+
+on:
+  workflow_call:
+    inputs:
+      out-dir:
+        description: Compiled Mini Program directory
+        type: string
+        required: true
+      platform:
+        type: string
+        default: mp-weixin
+      build-script:
+        description: pnpm script to run before scanning
+        type: string
+        default: build
+      artifact-name:
+        description: Unique report name shared by base and PR runs
+        type: string
+        default: mp-doctor
+      limits:
+        description: One --max-option=value per line
+        type: string
+        default: --max-new-errors=0
+      allow-missing-base:
+        description: Allow the first run before a target report exists
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find the successful push for the exact PR base
+        id: base
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          ARTIFACT: ${{ inputs.artifact-name }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions"
+          workflow=$(gh api "$api/runs/$GITHUB_RUN_ID" --jq '.workflow_id')
+          runs=$(gh api --method GET "$api/workflows/$workflow/runs" \
+            -f event=push -f status=success -f branch="$BASE_BRANCH" -f head_sha="$BASE_SHA" \
+            -f per_page=100 --jq '.workflow_runs[].id')
+          for id in $runs; do
+            count=$(gh api --method GET "$api/runs/$id/artifacts" -f name="$ARTIFACT" \
+              --jq '[.artifacts[] | select(.expired == false)] | length')
+            if (( count > 0 )); then
+              echo "run=$id" >> "$GITHUB_OUTPUT"
+              echo "Base report: [$BASE_SHA]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$id)" >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+          done
+
+      - uses: actions/download-artifact@v8
+        if: steps.base.outputs.run != ''
+        with:
+          name: ${{ inputs.artifact-name }}
+          run-id: ${{ steps.base.outputs.run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mp-base
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build Mini Program
+        if: inputs.build-script != ''
+        env:
+          BUILD_SCRIPT: ${{ inputs.build-script }}
+        run: pnpm run "$BUILD_SCRIPT"
+      - name: Save current JSON and SARIF
+        id: report
+        env:
+          OUT_DIR: ${{ inputs.out-dir }}
+          PLATFORM: ${{ inputs.platform }}
+        run: |
+          pnpm exec mp-doctor "$OUT_DIR" --platform "$PLATFORM" --fail-on never \
+            --build-commit "$GITHUB_SHA" --build-time "$(date -u +%FT%TZ)" \
+            --include-file-sizes --include-references -r json,sarif \
+            --report-dir "$RUNNER_TEMP/mp-current"
+
+      - name: Compare reports
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_RUN: ${{ steps.base.outputs.run }}
+          ALLOW_MISSING: ${{ inputs.allow-missing-base }}
+          LIMITS: ${{ inputs.limits }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BASE_RUN" ]]; then
+            echo 'No successful push report for this base commit. Comparison skipped.' >> "$GITHUB_STEP_SUMMARY"
+            [[ "$ALLOW_MISSING" == true ]] && exit 0
+            exit 2
+          fi
+          flags=()
+          while IFS= read -r flag; do
+            [[ -z "$flag" ]] && continue
+            [[ "$flag" == --max-*=* ]] || { echo 'Expected --max-option=value'; exit 2; }
+            flags+=("$flag")
+          done <<< "$LIMITS"
+          pnpm exec mp-doctor compare "$RUNNER_TEMP/mp-base/report.json" \
+            "$RUNNER_TEMP/mp-current/report.json" --markdown "${flags[@]}" \
+            | tee "$RUNNER_TEMP/mp-current/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.report.outcome == 'success'
+        with:
+          name: ${{ inputs.artifact-name }}
+          path: ${{ runner.temp }}/mp-current
+          if-no-files-found: error
+          overwrite: true

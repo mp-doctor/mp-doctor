@@ -1,0 +1,17 @@
+{
+  "name": "@mp-doctor/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -w run build && vitepress build",
+    "dev": "pnpm -w run build && vitepress dev",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "mp-doctor": "workspace:*",
+    "vitepress": "catalog:"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

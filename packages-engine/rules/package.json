@@ -1,0 +1,58 @@
+{
+  "name": "@mp-doctor/rules",
+  "version": "0.0.0",
+  "description": "Cross-platform JavaScript, regular expression and style checks for MP Doctor.",
+  "homepage": "https://mp-doctor.ntnyq.dev",
+  "bugs": {
+    "url": "https://github.com/mp-doctor/mp-doctor/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "ntnyq",
+    "email": "ntnyq13@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mp-doctor/mp-doctor.git",
+    "directory": "packages-engine/rules"
+  },
+  "files": [
+    "dist",
+    "README.zh-CN.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    "./package.json": "./package.json",
+    "./analyzers": {
+      "types": "./dist/analyzers.d.mts",
+      "default": "./dist/analyzers.mjs"
+    },
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@eslint-community/regexpp": "catalog:",
+    "@mp-doctor/rule-sdk": "workspace:*",
+    "@mp-doctor/types": "workspace:*",
+    "core-js-compat": "catalog:",
+    "postcss": "catalog:",
+    "postcss-selector-parser": "catalog:",
+    "postcss-value-parser": "catalog:",
+    "yuku": "catalog:"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

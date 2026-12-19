@@ -1,0 +1,790 @@
+{
+  "alipay/api-version": {
+    "description": "支付宝 API",
+    "suggestion": "检查 my.canIUse 或提供低版本实现。",
+    "options": {
+      "ignoreGuarded": "跳过已有保护条件的宿主 API 调用。"
+    }
+  },
+  "alipay/component-version": {
+    "description": "支付宝组件",
+    "suggestion": "检查组件的最低基础库版本或提供替代组件。"
+  },
+  "alipay/cross-package": {
+    "description": "跨分包引用",
+    "suggestion": "调整依赖位置或分包配置。"
+  },
+  "alipay/duplicate-page": {
+    "description": "页面重复注册",
+    "suggestion": "确保同一页面在主包和分包中只注册一次。"
+  },
+  "alipay/invalid-component": {
+    "description": "本地组件声明无效",
+    "suggestion": "核对组件路径、脚本和 AXML 模板，并在组件 JSON 中设置 component 为 true。"
+  },
+  "alipay/invalid-tabbar": {
+    "description": "tabBar 页面或图标缺失",
+    "suggestion": "核对 tabBar 页面注册信息和本地图标路径。"
+  },
+  "alipay/invalid-tabbar-route": {
+    "description": "tabBar 页面跳转方式错误",
+    "suggestion": "使用 switchTab 打开 tabBar 页面，使用 navigateTo 或 redirectTo 打开普通页面。"
+  },
+  "alipay/missing-reference": {
+    "description": "引用缺失",
+    "suggestion": "核对页面、组件或资源路径。"
+  },
+  "alipay/package-size": {
+    "description": "包体积超限",
+    "suggestion": "移除冗余资源或调整分包。",
+    "options": {
+      "maxBytes": "每个包的字节上限。省略时沿用 maxPackageBytes，两者都省略时只统计体积。"
+    }
+  },
+  "alipay/unregistered-page": {
+    "description": "跳转目标页面未注册",
+    "suggestion": "在 app.json 注册目标页面或修正跳转路径。"
+  },
+  "css/anchor-positioning": {
+    "description": "CSS 锚点定位",
+    "suggestion": "用固定偏移量提供回退位置。"
+  },
+  "css/aspect-ratio": {
+    "suggestion": "提供固定尺寸或按比例计算高度。"
+  },
+  "css/backdrop-filter": {
+    "suggestion": "提供纯色背景或适用的前缀。"
+  },
+  "css/clamp": {
+    "suggestion": "提供固定备用值。"
+  },
+  "css/color-mix": {
+    "suggestion": "预先混色或提供备用颜色。"
+  },
+  "css/container": {
+    "suggestion": "提供媒体查询或基础样式。"
+  },
+  "css/custom-properties": {
+    "description": "CSS 自定义属性",
+    "suggestion": "在 var() 前声明静态回退值，或在编译时内联变量值。"
+  },
+  "css/dvh": {
+    "suggestion": "提供 vh 备用尺寸。"
+  },
+  "css/filter": {
+    "suggestion": "提供预处理图片。"
+  },
+  "css/flex-gap": {
+    "suggestion": "使用子项外边距。"
+  },
+  "css/grid": {
+    "suggestion": "提供 Flex 布局。"
+  },
+  "css/has": {
+    "suggestion": "改用条件类名。"
+  },
+  "css/inset": {
+    "suggestion": "展开为四个方向的定位属性。"
+  },
+  "css/is": {
+    "suggestion": "展开选择器。"
+  },
+  "css/lab": {
+    "suggestion": "提供 sRGB 备用颜色。"
+  },
+  "css/layer": {
+    "suggestion": "构建时展开层叠层。"
+  },
+  "css/logical-properties": {
+    "description": "CSS 逻辑属性",
+    "suggestion": "根据书写方向补充对应的物理属性。"
+  },
+  "css/lvh": {
+    "suggestion": "提供 vh 备用尺寸。"
+  },
+  "css/mask": {
+    "suggestion": "提供备用图像。"
+  },
+  "css/nesting": {
+    "description": "CSS 嵌套",
+    "suggestion": "构建时展开嵌套。"
+  },
+  "css/oklch": {
+    "suggestion": "提供 sRGB 备用颜色。"
+  },
+  "css/position-sticky": {
+    "description": "粘性定位",
+    "suggestion": "提供静态布局或使用平台接口实现吸顶效果。"
+  },
+  "css/relative-color": {
+    "description": "相对颜色",
+    "suggestion": "构建时计算颜色。"
+  },
+  "css/scroll-snap": {
+    "description": "滚动吸附",
+    "suggestion": "确保关闭滚动吸附后仍可访问全部内容。"
+  },
+  "css/subgrid": {
+    "description": "CSS 子网格",
+    "suggestion": "为嵌套网格显式声明轨道尺寸。"
+  },
+  "css/svh": {
+    "suggestion": "提供 vh 备用尺寸。"
+  },
+  "css/view-transition": {
+    "description": "CSS 视图过渡",
+    "suggestion": "确保关闭视图过渡动画后仍可正常导航。"
+  },
+  "css/where": {
+    "suggestion": "展开选择器并检查优先级。"
+  },
+  "douyin/api-version": {
+    "description": "抖音 API",
+    "suggestion": "检查 tt.canIUse 或提供低版本实现。",
+    "options": {
+      "ignoreGuarded": "跳过已有保护条件的宿主 API 调用。"
+    }
+  },
+  "douyin/component-version": {
+    "description": "抖音组件",
+    "suggestion": "检查组件的最低基础库版本或提供替代组件。"
+  },
+  "douyin/cross-package": {
+    "description": "跨分包引用",
+    "suggestion": "调整依赖位置或分包配置。"
+  },
+  "douyin/duplicate-page": {
+    "description": "页面重复注册",
+    "suggestion": "确保同一页面在主包和分包中只注册一次。"
+  },
+  "douyin/invalid-component": {
+    "description": "本地组件声明无效",
+    "suggestion": "核对组件路径、脚本和 TTML 模板，并在组件 JSON 中设置 component 为 true。"
+  },
+  "douyin/invalid-tabbar": {
+    "description": "tabBar 页面或图标缺失",
+    "suggestion": "核对 tabBar 页面注册信息和本地图标路径。"
+  },
+  "douyin/invalid-tabbar-route": {
+    "description": "tabBar 页面跳转方式错误",
+    "suggestion": "使用 switchTab 打开 tabBar 页面，使用 navigateTo 或 redirectTo 打开普通页面。"
+  },
+  "douyin/missing-reference": {
+    "description": "引用缺失",
+    "suggestion": "核对页面、组件或资源路径。"
+  },
+  "douyin/package-size": {
+    "description": "包体积超限",
+    "suggestion": "移除冗余资源或调整分包。",
+    "options": {
+      "maxBytes": "每个包的字节上限。省略时沿用 maxPackageBytes，两者都省略时只统计体积。"
+    }
+  },
+  "douyin/unregistered-page": {
+    "description": "跳转目标页面未注册",
+    "suggestion": "在 app.json 注册目标页面或修正跳转路径。"
+  },
+  "js/abort-controller": {
+    "description": "AbortController",
+    "suggestion": "检查宿主支持情况或使用请求任务的取消接口。"
+  },
+  "js/aggregate-error": {
+    "suggestion": "使用普通错误并保留错误列表。"
+  },
+  "js/array-at": {
+    "suggestion": "负索引可换算为 length 加索引。"
+  },
+  "js/array-find-last": {
+    "suggestion": "使用反向遍历。"
+  },
+  "js/array-find-last-index": {
+    "suggestion": "从数组末尾向前查找，返回首个匹配项的索引。"
+  },
+  "js/array-flat": {
+    "suggestion": "使用循环展开数组或添加 polyfill。"
+  },
+  "js/array-flat-map": {
+    "suggestion": "使用循环合并映射结果。"
+  },
+  "js/array-to-reversed": {
+    "suggestion": "先复制数组再反转。"
+  },
+  "js/array-to-sorted": {
+    "suggestion": "先复制数组再排序。"
+  },
+  "js/array-to-spliced": {
+    "suggestion": "复制数组后在副本上调用 splice。"
+  },
+  "js/array-with": {
+    "suggestion": "复制数组并替换指定索引处的元素。"
+  },
+  "js/dayjs-timezone": {
+    "suggestion": "检查时区插件对 Intl 的依赖。"
+  },
+  "js/document": {
+    "suggestion": "改用小程序节点查询 API。"
+  },
+  "js/dynamic-import": {
+    "description": "动态导入",
+    "suggestion": "使用静态导入或在编译时转换动态导入。"
+  },
+  "js/fetch": {
+    "description": "fetch",
+    "suggestion": "使用平台网络请求接口或提供兼容的 fetch 实现。"
+  },
+  "js/finalization-registry": {
+    "description": "FinalizationRegistry",
+    "suggestion": "在资源使用结束后主动释放资源。"
+  },
+  "js/global-this": {
+    "description": "globalThis",
+    "suggestion": "使用兼容的全局对象访问函数或加载 globalThis 补丁。"
+  },
+  "js/local-storage": {
+    "description": "localStorage",
+    "suggestion": "使用小程序提供的本地存储接口。"
+  },
+  "js/logical-assignment": {
+    "description": "逻辑赋值",
+    "suggestion": "转换逻辑赋值运算符。"
+  },
+  "js/map-group-by": {
+    "suggestion": "遍历输入并用 Map 保存分组。"
+  },
+  "js/navigator": {
+    "description": "navigator",
+    "suggestion": "通过平台接口读取设备信息。"
+  },
+  "js/no-bigint": {
+    "suggestion": "使用十进制字符串或大整数库。"
+  },
+  "js/no-intl": {
+    "suggestion": "确认宿主提供 Intl 或使用显式格式化实现。"
+  },
+  "js/nullish-coalescing": {
+    "description": "空值合并",
+    "suggestion": "转换为显式的空值判断。"
+  },
+  "js/object-from-entries": {
+    "suggestion": "逐项构造对象或添加 polyfill。"
+  },
+  "js/object-get-own-property-descriptors": {
+    "suggestion": "使用 Object.getOwnPropertyDescriptor 逐个读取自有属性的描述符。"
+  },
+  "js/object-group-by": {
+    "suggestion": "遍历并按键分组。"
+  },
+  "js/object-has-own": {
+    "suggestion": "使用 Object.prototype.hasOwnProperty.call。"
+  },
+  "js/optional-catch-binding": {
+    "description": "可选的 catch 参数",
+    "suggestion": "在 catch 子句中声明错误参数。"
+  },
+  "js/optional-chaining": {
+    "description": "可选链",
+    "suggestion": "下调构建目标并转换可选链。"
+  },
+  "js/private-fields": {
+    "description": "私有字段",
+    "suggestion": "转换类私有字段。"
+  },
+  "js/private-methods": {
+    "description": "类私有方法",
+    "suggestion": "在编译器中启用私有方法转换。"
+  },
+  "js/promise-all-settled": {
+    "suggestion": "分别处理成功和失败后使用 Promise.all。"
+  },
+  "js/promise-any": {
+    "suggestion": "提供 Promise.any 兼容实现。"
+  },
+  "js/promise-finally": {
+    "suggestion": "使用 polyfill 在清理后保留原有的兑现值或拒绝原因。"
+  },
+  "js/promise-try": {
+    "suggestion": "在 Promise 执行器中调用回调，并将返回值传给 resolve。"
+  },
+  "js/promise-with-resolvers": {
+    "suggestion": "使用 Promise 构造函数。"
+  },
+  "js/regexp-escape": {
+    "suggestion": "使用兼容的 polyfill 转义正则表达式中的字面文本。"
+  },
+  "js/set-difference": {
+    "suggestion": "保留第一个集合中未出现在第二个集合的元素。"
+  },
+  "js/set-intersection": {
+    "suggestion": "保留两个集合共有的元素。"
+  },
+  "js/set-union": {
+    "suggestion": "复制第一个集合，再添加第二个集合的元素。"
+  },
+  "js/static-block": {
+    "description": "静态初始化块",
+    "suggestion": "将初始化逻辑移到类外。"
+  },
+  "js/string-at": {
+    "suggestion": "使用 charAt 并按长度换算负索引。"
+  },
+  "js/string-is-well-formed": {
+    "suggestion": "使用 polyfill 检测未配对的 UTF-16 代理码元。"
+  },
+  "js/string-match-all": {
+    "suggestion": "使用全局正则逐次匹配。"
+  },
+  "js/string-replace-all": {
+    "suggestion": "使用全局正则或添加 polyfill。"
+  },
+  "js/string-to-well-formed": {
+    "suggestion": "使用 polyfill 替换未配对的 UTF-16 代理码元。"
+  },
+  "js/string-trim-end": {
+    "suggestion": "使用正则表达式移除末尾空白字符。"
+  },
+  "js/string-trim-start": {
+    "suggestion": "用正则移除起始空白。"
+  },
+  "js/structured-clone": {
+    "suggestion": "检查宿主能力或提供深拷贝实现。"
+  },
+  "js/text-decoder": {
+    "description": "TextDecoder",
+    "suggestion": "检查宿主解码接口或提供兼容的解码器。"
+  },
+  "js/text-encoder": {
+    "suggestion": "检查宿主编码能力或提供实现。"
+  },
+  "js/top-level-await": {
+    "description": "顶层 await",
+    "suggestion": "将异步初始化移入 async 函数。"
+  },
+  "js/url": {
+    "suggestion": "检查宿主 URL 能力或引入解析库。"
+  },
+  "js/weak-map": {
+    "description": "WeakMap",
+    "suggestion": "在旧引擎中改用有明确清理策略的缓存。"
+  },
+  "js/weak-ref": {
+    "suggestion": "显式管理引用的生命周期。"
+  },
+  "js/window": {
+    "suggestion": "改用小程序宿主 API。"
+  },
+  "mp/asset-size": {
+    "description": "资源体积超限",
+    "suggestion": "压缩资源或按需加载。",
+    "options": {
+      "maxBytes": "单个资源的字节上限，跳过 Source Map。"
+    }
+  },
+  "mp/circular-dependency": {
+    "description": "循环依赖",
+    "suggestion": "提取共享代码或移除循环中的一处依赖。"
+  },
+  "mp/duplicate-asset": {
+    "description": "重复资源",
+    "suggestion": "在符合分包引用限制的前提下复用同一份资源。"
+  },
+  "mp/duplicate-script": {
+    "description": "重复脚本",
+    "options": {
+      "minBytes": "参与比较的脚本最小字节数。",
+      "ignoreRuntime": "跳过 runtime.js 和带哈希值的运行时文件。"
+    },
+    "suggestion": "共享脚本前请检查动态加载方式和分包隔离要求。"
+  },
+  "mp/multiple-dependency-versions": {
+    "description": "同一依赖存在多个版本",
+    "suggestion": "统一兼容的依赖版本并重新构建各包。"
+  },
+  "mp/unused-script": {
+    "description": "可能未使用的脚本",
+    "suggestion": "删除前请检查动态加载逻辑，并声明额外的脚本入口。",
+    "options": {
+      "entries": "额外的入口脚本路径，包含扩展名，多项以逗号分隔。",
+      "includeDependencies": "同时检查 npm 安装目录中的脚本。"
+    }
+  },
+  "mp/deep-dependency": {
+    "description": "脚本依赖链过深",
+    "suggestion": "检查中间模块并移除不必要的转发层。",
+    "options": {
+      "entries": "额外的入口脚本路径，包含扩展名，多项以逗号分隔。",
+      "maxDepth": "从任一入口脚本经过 import 或 require 的最大层数。"
+    }
+  },
+  "mp/large-dependency": {
+    "description": "npm 依赖体积超限",
+    "suggestion": "检查产物文件，仅引入需要的模块。",
+    "options": {
+      "maxBytes": "每个依赖安装目录的字节上限，跳过 Source Map。"
+    }
+  },
+  "mp/main-package-dependency": {
+    "description": "仅一个分包使用的主包依赖",
+    "suggestion": "移动依赖前请检查动态导入和分包隔离要求。",
+    "options": {
+      "minBytes": "提出移动建议的依赖最小字节数。"
+    }
+  },
+  "mp/invalid-source-map": {
+    "description": "Source Map 异常",
+    "suggestion": "重新生成 Source Map，或移除失效的 sourceMappingURL 注释和孤立的映射文件。",
+    "options": {
+      "checkOrphans": "检查缺少对应产物且没有本地 sourceMappingURL 引用的映射文件。"
+    }
+  },
+  "mp/duplicate-style": {
+    "description": "重复样式文件",
+    "suggestion": "共享样式前请检查相对引用和组件样式隔离要求。",
+    "options": {
+      "minBytes": "参与比较的产物最小字节数。"
+    }
+  },
+  "mp/duplicate-template": {
+    "description": "重复模板文件",
+    "suggestion": "共享模板前请检查相对引用和组件隔离要求。",
+    "options": {
+      "minBytes": "参与比较的产物最小字节数。"
+    }
+  },
+  "mp/unused-page": {
+    "description": "可能未使用的页面",
+    "options": {
+      "entries": "外部入口页面路径，包含分包根目录，多项以逗号分隔。"
+    },
+    "suggestion": "移除页面前请检查动态路由和外部入口。"
+  },
+  "mp/unused-style": {
+    "description": "可能未使用的样式类",
+    "suggestion": "移除选择器前请检查动态类名和外部样式类。"
+  },
+  "mp/duplicate-dependency": {
+    "description": "跨包重复依赖",
+    "suggestion": "在分包隔离规则允许的范围内共享依赖。"
+  },
+  "mp/large-inline-asset": {
+    "description": "Base64 内联资源体积超限",
+    "suggestion": "将内联资源移至独立文件或压缩资源。",
+    "options": {
+      "maxBytes": "每个 Base64 数据 URL 的编码字节上限，不计前缀。"
+    }
+  },
+  "mp/large-script": {
+    "description": "脚本文件体积超限",
+    "suggestion": "拆分大脚本并移除未使用的依赖。",
+    "options": {
+      "maxBytes": "单个脚本文件的字节上限。"
+    }
+  },
+  "mp/large-style": {
+    "description": "样式文件体积超限",
+    "suggestion": "移除未使用的样式并提取重复声明。",
+    "options": {
+      "maxBytes": "单个样式文件的字节上限。"
+    }
+  },
+  "mp/source-map-in-package": {
+    "description": "构建目录包含 Source Map",
+    "suggestion": "将 Source Map 存放在发布包之外。"
+  },
+  "mp/unused-asset": {
+    "description": "可能未使用的资源",
+    "suggestion": "删除资源前请核对动态路径。"
+  },
+  "parse/error": {
+    "description": "文件解析失败",
+    "suggestion": "检查产物语法与文件格式。"
+  },
+  "regexp/dot-all": {
+    "description": "正则 s 标志",
+    "suggestion": "使用匹配任意字符的字符类。"
+  },
+  "regexp/indices": {
+    "description": "正则 d 标志",
+    "suggestion": "避免依赖匹配索引。"
+  },
+  "regexp/inline-modifiers": {
+    "description": "正则表达式内联修饰符",
+    "suggestion": "在构建时转换带修饰符的分组。"
+  },
+  "regexp/lookbehind": {
+    "description": "后行断言",
+    "suggestion": "改用捕获组。"
+  },
+  "regexp/named-group": {
+    "description": "命名捕获组",
+    "suggestion": "使用编号捕获组。"
+  },
+  "regexp/unicode-property-escapes": {
+    "description": "Unicode 属性转义",
+    "suggestion": "构建时展开 Unicode 字符集。"
+  },
+  "regexp/unicode-sets": {
+    "description": "正则 v 标志",
+    "suggestion": "构建时转换 Unicode 集合。"
+  },
+  "wechat/api-version": {
+    "description": "微信 API",
+    "suggestion": "检查 wx.canIUse 或提供低版本实现。",
+    "options": {
+      "ignoreGuarded": "跳过已有保护条件的宿主 API 调用。"
+    }
+  },
+  "wechat/attribute-version": {
+    "description": "微信组件属性",
+    "suggestion": "为低版本基础库提供备用属性或取值。"
+  },
+  "wechat/component-selector": {
+    "description": "组件选择器限制",
+    "suggestion": "组件样式使用类选择器。"
+  },
+  "wechat/component-version": {
+    "description": "微信组件",
+    "suggestion": "检查组件的最低基础库版本或提供替代组件。"
+  },
+  "wechat/cross-package": {
+    "description": "跨分包引用",
+    "suggestion": "调整依赖位置或分包配置。"
+  },
+  "wechat/deprecated-api": {
+    "description": "已废弃的微信 API",
+    "suggestion": "查阅对应 API 文档，迁移至受支持的替代接口。"
+  },
+  "wechat/duplicate-page": {
+    "description": "页面重复注册",
+    "suggestion": "确保同一页面在主包和分包中只注册一次。"
+  },
+  "wechat/event-version": {
+    "description": "微信组件事件",
+    "suggestion": "检查事件的最低基础库版本并提供备用交互。"
+  },
+  "wechat/image-mode": {
+    "description": "图片缩放可能导致变形",
+    "suggestion": "使用 aspectFit 完整显示图片，使用 aspectFill 裁剪填满容器，或使用 widthFix、heightFix 固定一边并按比例缩放另一边。",
+    "options": {
+      "checkScaleToFill": "同时报告显式指定的 mode=\"scaleToFill\"。"
+    }
+  },
+  "wechat/invalid-component": {
+    "description": "本地组件声明无效",
+    "suggestion": "核对组件路径、脚本和 WXML 模板，并在组件 JSON 中设置 component 为 true。"
+  },
+  "wechat/invalid-entry-page": {
+    "description": "启动页面未注册",
+    "suggestion": "将 entryPagePath 设为已注册的页面路径。"
+  },
+  "wechat/invalid-preload-rule": {
+    "description": "预下载配置引用了未知页面或分包",
+    "suggestion": "核对 preloadRule 中的触发页面和分包根目录或名称。"
+  },
+  "wechat/invalid-tabbar": {
+    "description": "tabBar 页面或图标缺失",
+    "suggestion": "核对 tabBar 页面注册信息和本地图标路径。"
+  },
+  "wechat/invalid-tabbar-route": {
+    "description": "tabBar 页面跳转方式错误",
+    "suggestion": "使用 switchTab 打开 tabBar 页面，使用 navigateTo 或 redirectTo 打开普通页面。"
+  },
+  "wechat/main-package-size": {
+    "description": "主包体积超限",
+    "suggestion": "移除主包中的冗余文件，将非必需资源移至分包。",
+    "options": {
+      "maxBytes": "主包的字节上限。省略时只统计体积。"
+    }
+  },
+  "wechat/minification": {
+    "description": "开发者工具压缩配置",
+    "suggestion": "确认构建工具或开发者工具已压缩上传产物。"
+  },
+  "wechat/missing-reference": {
+    "description": "引用缺失",
+    "suggestion": "核对页面、组件或资源路径。"
+  },
+  "wechat/no-local-webp": {
+    "description": "本地 WebP",
+    "suggestion": "提供 PNG 或 JPEG 资源。"
+  },
+  "wechat/package-size": {
+    "description": "包体积超限",
+    "suggestion": "移除冗余资源或调整分包。",
+    "options": {
+      "maxBytes": "每个包的字节上限。省略时沿用 maxPackageBytes，两者都省略时只统计体积。"
+    }
+  },
+  "wechat/project-version": {
+    "description": "调试基础库版本",
+    "suggestion": "将开发者工具的调试基础库与目标版本对齐。"
+  },
+  "wechat/renderer": {
+    "description": "渲染引擎不匹配",
+    "suggestion": "核对页面的 renderer 配置和组件支持的渲染引擎。"
+  },
+  "wechat/skyline-style": {
+    "description": "Skyline 不支持的样式",
+    "suggestion": "使用弹性布局或块布局，吸顶效果可用 sticky-header 或 sticky-section 实现。"
+  },
+  "wechat/total-package-size": {
+    "description": "总包体积超限",
+    "suggestion": "压缩资源并移除各包中的重复文件。",
+    "options": {
+      "maxBytes": "主包和所有分包合计的字节上限。省略时只统计体积。"
+    }
+  },
+  "wechat/unregistered-page": {
+    "description": "跳转目标页面未注册",
+    "suggestion": "在 app.json 注册目标页面或修正跳转路径。"
+  },
+  "wechat/unsupported-selector": {
+    "description": "Skyline 不支持的选择器",
+    "suggestion": "用明确的类选择器替换通配选择器和属性选择器。"
+  },
+  "wechat/unused-component": {
+    "description": "可能未使用的微信组件",
+    "suggestion": "删除 usingComponents 声明前请核对组件的动态用法。"
+  },
+  "wechat/wxs-syntax": {
+    "description": "WXS 不支持的语法",
+    "suggestion": "使用 var、普通函数、module.exports、getDate 和 getRegExp，或将相关逻辑移至 JavaScript。"
+  },
+  "qq/api-version": {
+    "description": "QQ API",
+    "suggestion": "检查 qq.canIUse 或提供低版本实现。",
+    "options": {
+      "ignoreGuarded": "跳过已有保护条件的宿主 API 调用。"
+    }
+  },
+  "qq/component-version": {
+    "description": "QQ组件",
+    "suggestion": "检查组件的最低基础库版本或提供替代组件。"
+  },
+  "qq/cross-package": {
+    "description": "跨分包引用",
+    "suggestion": "调整依赖位置或分包配置。"
+  },
+  "qq/duplicate-page": {
+    "description": "页面重复注册",
+    "suggestion": "确保同一页面在主包和分包中只注册一次。"
+  },
+  "qq/invalid-component": {
+    "description": "本地组件声明无效",
+    "suggestion": "核对组件路径、脚本和 QML 模板，并在组件 JSON 中设置 component 为 true。"
+  },
+  "qq/invalid-tabbar": {
+    "description": "tabBar 页面或图标缺失",
+    "suggestion": "核对 tabBar 页面注册信息和本地图标路径。"
+  },
+  "qq/invalid-tabbar-route": {
+    "description": "tabBar 页面跳转方式错误",
+    "suggestion": "使用 switchTab 打开 tabBar 页面，使用 navigateTo 或 redirectTo 打开普通页面。"
+  },
+  "qq/missing-reference": {
+    "description": "引用缺失",
+    "suggestion": "核对页面、组件或资源路径。"
+  },
+  "qq/package-size": {
+    "description": "包体积超限",
+    "suggestion": "移除冗余资源或调整分包。",
+    "options": {
+      "maxBytes": "每个包的字节上限。省略时沿用 maxPackageBytes，两者都省略时只统计体积。"
+    }
+  },
+  "qq/unregistered-page": {
+    "description": "跳转目标页面未注册",
+    "suggestion": "在 app.json 注册目标页面或修正跳转路径。"
+  },
+  "baidu/api-version": {
+    "description": "百度 API",
+    "suggestion": "检查 swan.canIUse 或提供低版本实现。",
+    "options": {
+      "ignoreGuarded": "跳过已有保护条件的宿主 API 调用。"
+    }
+  },
+  "baidu/component-version": {
+    "description": "百度组件",
+    "suggestion": "检查组件的最低基础库版本或提供替代组件。"
+  },
+  "baidu/cross-package": {
+    "description": "跨分包引用",
+    "suggestion": "调整依赖位置或分包配置。"
+  },
+  "baidu/duplicate-page": {
+    "description": "页面重复注册",
+    "suggestion": "确保同一页面在主包和分包中只注册一次。"
+  },
+  "baidu/invalid-component": {
+    "description": "本地组件声明无效",
+    "suggestion": "核对组件路径、脚本和 SWAN 模板，并在组件 JSON 中设置 component 为 true。"
+  },
+  "baidu/invalid-tabbar": {
+    "description": "tabBar 页面或图标缺失",
+    "suggestion": "核对 tabBar 页面注册信息和本地图标路径。"
+  },
+  "baidu/invalid-tabbar-route": {
+    "description": "tabBar 页面跳转方式错误",
+    "suggestion": "使用 switchTab 打开 tabBar 页面，使用 navigateTo 或 redirectTo 打开普通页面。"
+  },
+  "baidu/missing-reference": {
+    "description": "引用缺失",
+    "suggestion": "核对页面、组件或资源路径。"
+  },
+  "baidu/package-size": {
+    "description": "包体积超限",
+    "suggestion": "移除冗余资源或调整分包。",
+    "options": {
+      "maxBytes": "每个包的字节上限。省略时沿用 maxPackageBytes，两者都省略时只统计体积。"
+    }
+  },
+  "baidu/unregistered-page": {
+    "description": "跳转目标页面未注册",
+    "suggestion": "在 app.json 注册目标页面或修正跳转路径。"
+  },
+  "xhs/api-version": {
+    "description": "小红书 API",
+    "suggestion": "检查 xhs.canIUse 或提供低版本实现。",
+    "options": {
+      "ignoreGuarded": "跳过已有保护条件的宿主 API 调用。"
+    }
+  },
+  "xhs/component-version": {
+    "description": "小红书组件",
+    "suggestion": "检查组件的最低基础库版本或提供替代组件。"
+  },
+  "xhs/cross-package": {
+    "description": "跨分包引用",
+    "suggestion": "调整依赖位置或分包配置。"
+  },
+  "xhs/duplicate-page": {
+    "description": "页面重复注册",
+    "suggestion": "确保同一页面在主包和分包中只注册一次。"
+  },
+  "xhs/invalid-component": {
+    "description": "本地组件声明无效",
+    "suggestion": "核对组件路径、脚本和 XHSML 模板，并在组件 JSON 中设置 component 为 true。"
+  },
+  "xhs/invalid-tabbar": {
+    "description": "tabBar 页面或图标缺失",
+    "suggestion": "核对 tabBar 页面注册信息和本地图标路径。"
+  },
+  "xhs/invalid-tabbar-route": {
+    "description": "tabBar 页面跳转方式错误",
+    "suggestion": "使用 switchTab 打开 tabBar 页面，使用 navigateTo 或 redirectTo 打开普通页面。"
+  },
+  "xhs/missing-reference": {
+    "description": "引用缺失",
+    "suggestion": "核对页面、组件或资源路径。"
+  },
+  "xhs/package-size": {
+    "description": "包体积超限",
+    "suggestion": "移除冗余资源或调整分包。",
+    "options": {
+      "maxBytes": "每个包的字节上限。省略时沿用 maxPackageBytes，两者都省略时只统计体积。"
+    }
+  },
+  "xhs/unregistered-page": {
+    "description": "跳转目标页面未注册",
+    "suggestion": "在 app.json 注册目标页面或修正跳转路径。"
+  }
+}

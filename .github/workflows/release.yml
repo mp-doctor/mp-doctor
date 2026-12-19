@@ -1,0 +1,88 @@
+name: Release
+
+permissions:
+  contents: read
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      channel: ${{ steps.version.outputs.channel }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Check the tag and select the npm channel
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+          test "$version" != "0.0.0"
+          if [[ "$version" == *-* ]]; then
+            echo "channel=next" >> "$GITHUB_OUTPUT"
+          else
+            echo "channel=latest" >> "$GITHUB_OUTPUT"
+          fi
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run release:check
+      - name: Rehearse all packages before publishing any version
+        env:
+          CHANNEL: ${{ steps.version.outputs.channel }}
+        run: |
+          for archive in .artifacts/*.tgz; do
+            npm publish "$archive" --dry-run --access public --tag "$CHANNEL" --ignore-scripts
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: .artifacts/*.tgz
+          include-hidden-files: true
+          if-no-files-found: error
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+      - name: Publish the verified archives with the CLI last
+        env:
+          CHANNEL: ${{ needs.check.outputs.channel }}
+        run: |
+          for archive in packages/mp-doctor-[a-z]*.tgz packages/mp-doctor-[0-9]*.tgz; do
+            npm publish "$archive" --access public --tag "$CHANNEL" --ignore-scripts
+          done
+
+  notes:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: pnpm dlx changelogithub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

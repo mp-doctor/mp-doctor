@@ -1,0 +1,14 @@
+{
+  "name": "@mp-doctor/example-wechat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "mp-doctor build"
+  },
+  "devDependencies": {
+    "mp-doctor": "workspace:*"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

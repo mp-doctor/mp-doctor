@@ -1,0 +1,61 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches a fresh scan after rebuilding the Mpx page 1`] = `
+[
+  {
+    "column": 304,
+    "feature": "wx.getWindowInfo",
+    "file": "pages/home/index.js",
+    "guarded": false,
+    "line": 1,
+    "rule": "wechat/api-version",
+    "severity": "warn",
+    "status": "unsupported",
+  },
+]
+`;
+
+exports[`matches a fresh scan after rebuilding the Taro page 1`] = `
+[
+  {
+    "column": 96,
+    "feature": "wx.getWindowInfo",
+    "file": "pages/home/index.js",
+    "guarded": false,
+    "line": 1,
+    "rule": "wechat/api-version",
+    "severity": "warn",
+    "status": "unsupported",
+  },
+]
+`;
+
+exports[`matches a fresh scan after rebuilding the native page 1`] = `
+[
+  {
+    "column": 8,
+    "feature": "wx.getWindowInfo",
+    "file": "index.js",
+    "guarded": false,
+    "line": 3,
+    "rule": "wechat/api-version",
+    "severity": "warn",
+    "status": "unsupported",
+  },
+]
+`;
+
+exports[`matches a fresh scan after rebuilding the uni-app page 1`] = `
+[
+  {
+    "column": 94,
+    "feature": "document",
+    "file": "pages/home/index.js",
+    "guarded": false,
+    "line": 1,
+    "rule": "js/document",
+    "severity": "warn",
+    "status": "unsupported",
+  },
+]
+`;

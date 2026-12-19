@@ -1,0 +1,89 @@
+{
+  "wechat": {
+    "sources": [
+      "https://www.npmjs.com/package/miniprogram-api-typings/v/5.3.2",
+      "https://developers.weixin.qq.com/miniprogram/dev/component/"
+    ],
+    "updatedAt": "2026-12-27",
+    "apis": 516,
+    "instances": 89,
+    "deprecated": 28,
+    "components": 623,
+    "tags": 47,
+    "events": 123,
+    "missingVersion": 135,
+    "missingExample": 511,
+    "digest": "537253d6064bad3858cbcc13b10c89672236bdcb370a3665795d0ef2c8339b63"
+  },
+  "douyin": {
+    "sources": [
+      "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/api/overview",
+      "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/component/overview/"
+    ],
+    "updatedAt": "2026-12-27",
+    "apis": 70,
+    "instances": 15,
+    "deprecated": 0,
+    "components": 66,
+    "tags": 7,
+    "events": 21,
+    "missingVersion": 111,
+    "missingExample": 65,
+    "digest": "317146e994b65015c96c36c24adc87073c0cb78b0e9f32675890ba724f6ec27d"
+  },
+  "alipay": {
+    "sources": ["https://github.com/AlipayDocs/open-docs/tree/main/mini"],
+    "updatedAt": "2026-12-27",
+    "apis": 113,
+    "instances": 0,
+    "deprecated": 0,
+    "components": 11,
+    "tags": 11,
+    "events": 0,
+    "missingVersion": 140,
+    "missingExample": 110,
+    "digest": "d250ed2ed701ce67050dd24b338326e3b553722ad201c578f08062a43a909c28"
+  },
+  "qq": {
+    "sources": [
+      "https://q.qq.com/wiki/develop/miniprogram/API/",
+      "https://q.qq.com/wiki/develop/miniprogram/component/"
+    ],
+    "updatedAt": "2026-12-27",
+    "apis": 30,
+    "instances": 0,
+    "deprecated": 0,
+    "components": 10,
+    "tags": 1,
+    "events": 0,
+    "missingVersion": 220,
+    "missingExample": 29,
+    "digest": "39883c1c65a5b289ca480da49f26382f00fbe90bd9f9153c3dda105b785e7bcb"
+  },
+  "baidu": {
+    "sources": ["https://devforum.cdn.bcebos.com/mbdma/docs_file/nav.json"],
+    "updatedAt": "2026-12-27",
+    "apis": 70,
+    "instances": 0,
+    "deprecated": 0,
+    "components": 3,
+    "tags": 3,
+    "events": 0,
+    "missingVersion": 157,
+    "missingExample": 69,
+    "digest": "8c9b5c9b55313eff695400f1b60419c155c5943152df83bb9217fc4ca90e1a40"
+  },
+  "xhs": {
+    "sources": ["https://miniapp.xiaohongshu.com/doc/"],
+    "updatedAt": "2026-12-27",
+    "apis": 42,
+    "instances": 30,
+    "deprecated": 0,
+    "components": 8,
+    "tags": 8,
+    "events": 0,
+    "missingVersion": null,
+    "missingExample": 38,
+    "digest": "4ac9dbb74b45b2f8c44121dac1236da7e8aa59325888fab7b204143647a648ad"
+  }
+}

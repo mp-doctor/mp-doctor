@@ -1,0 +1,53 @@
+{
+  "name": "@mp-doctor/platform-xhs",
+  "version": "0.0.0",
+  "description": "Xiaohongshu Mini Program platform adapter for MP Doctor.",
+  "homepage": "https://mp-doctor.ntnyq.dev",
+  "bugs": {
+    "url": "https://github.com/mp-doctor/mp-doctor/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "ntnyq",
+    "email": "ntnyq13@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mp-doctor/mp-doctor.git",
+    "directory": "packages-platforms/xhs"
+  },
+  "files": [
+    "dist",
+    "README.zh-CN.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@mp-doctor/presets": "workspace:*",
+    "@mp-doctor/rule-sdk": "workspace:*",
+    "@mp-doctor/rules": "workspace:*",
+    "@mp-doctor/types": "workspace:*",
+    "htmlparser2": "catalog:",
+    "jsonc-parser": "catalog:",
+    "valibot": "catalog:"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

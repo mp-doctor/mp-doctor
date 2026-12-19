@@ -1,0 +1,29 @@
+{
+  "extends": "@ntnyq/tsconfig/strict.json",
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["DOM", "ESNext"],
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@mp-doctor/platforms": ["./packages-platforms/registry/src/index.ts"],
+      "@mp-doctor/platform-*": ["./packages-platforms/*/src/index.ts"],
+      "@mp-doctor/*": [
+        "./packages-engine/*/src/index.ts",
+        "./packages/*/src/index.ts"
+      ],
+      "@mp-doctor/rules/analyzers": [
+        "./packages-engine/rules/src/analyzers.ts"
+      ],
+      "@mp-doctor/unplugin/*": ["./packages/unplugin/src/*.ts"],
+      "@mp-doctor/rule-sdk/*": ["./packages-engine/rule-sdk/src/*.ts"],
+      "mp-doctor": ["./packages/mp-doctor/src/index.ts"],
+      "mp-doctor/*": ["./packages/mp-doctor/src/*.ts"],
+      "#testing": ["./internal/testing.ts"]
+    }
+  },
+  "exclude": ["**/dist", "docs/.vitepress/cache"],
+  "include": ["**/*.ts", "docs/.vitepress/**/*.ts"]
+}

@@ -1,0 +1,97 @@
+{
+  "name": "mp-doctor",
+  "version": "0.0.0",
+  "description": "A static analysis tool for mini program build artifacts.",
+  "keywords": [
+    "compatibility",
+    "miniprogram",
+    "mp-weixin",
+    "uni-app",
+    "unplugin",
+    "vite"
+  ],
+  "homepage": "https://mp-doctor.ntnyq.dev",
+  "bugs": {
+    "url": "https://github.com/mp-doctor/mp-doctor/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "ntnyq",
+    "email": "ntnyq13@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mp-doctor/mp-doctor.git",
+    "directory": "packages/mp-doctor"
+  },
+  "bin": {
+    "mp-doctor": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "README.zh-CN.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.mts",
+      "default": "./dist/vite.mjs"
+    },
+    "./webpack": {
+      "types": "./dist/webpack.d.mts",
+      "default": "./dist/webpack.mjs"
+    },
+    "./bun": {
+      "types": "./dist/bun.d.mts",
+      "default": "./dist/bun.mjs"
+    },
+    "./esbuild": {
+      "types": "./dist/esbuild.d.mts",
+      "default": "./dist/esbuild.mjs"
+    },
+    "./rspack": {
+      "types": "./dist/rspack.d.mts",
+      "default": "./dist/rspack.mjs"
+    },
+    "./rolldown": {
+      "types": "./dist/rolldown.d.mts",
+      "default": "./dist/rolldown.mjs"
+    },
+    "./rollup": {
+      "types": "./dist/rollup.d.mts",
+      "default": "./dist/rollup.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@mp-doctor/cli": "workspace:*",
+    "@mp-doctor/core": "workspace:*",
+    "@mp-doctor/platforms": "workspace:*",
+    "@mp-doctor/reporter": "workspace:*",
+    "@mp-doctor/rules": "workspace:*",
+    "@mp-doctor/types": "workspace:*",
+    "@mp-doctor/unplugin": "workspace:*"
+  },
+  "devDependencies": {
+    "@mp-doctor/platform-wechat": "workspace:*",
+    "esbuild": "catalog:",
+    "vite": "catalog:"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}
