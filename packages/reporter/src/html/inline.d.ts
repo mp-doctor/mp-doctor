@@ -17,3 +17,12 @@ declare module '*.vue' {
 
   export default component
 }
+
+declare module '*.svg' {
+  /**
+   * SVG data URL emitted by the report build.
+   */
+  const url: string
+
+  export default url
+}

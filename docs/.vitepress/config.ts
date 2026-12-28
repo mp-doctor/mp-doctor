@@ -44,13 +44,28 @@ function navigation(zh: boolean) {
       text: zh ? chinese.editLink : 'Edit this page on GitHub',
     },
     nav: items.filter((_, i) => [0, 5, 7, 14, 15].includes(i)),
-    sidebar: [{ text: 'MP Doctor', items }],
+    sidebar: [
+      {
+        text: 'MP Doctor',
+        items,
+      },
+    ],
   }
 }
 
 export default defineConfig({
   title: 'MP Doctor',
   cleanUrls: true,
+  head: [
+    [
+      'link',
+      {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: '/logo.svg',
+      },
+    ],
+  ],
   sitemap: { hostname: 'https://mp-doctor.ntnyq.dev' },
   locales: {
     root: {
@@ -71,8 +86,12 @@ export default defineConfig({
   },
   themeConfig: {
     i18nRouting: true,
+    logo: '/logo.svg',
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/mp-doctor/mp-doctor' },
+      {
+        icon: 'github',
+        link: 'https://github.com/mp-doctor/mp-doctor',
+      },
     ],
     search: {
       provider: 'local',

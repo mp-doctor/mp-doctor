@@ -6,6 +6,7 @@ import type {
 } from '@mp-doctor/types'
 import { advice } from '../../../internal/size-advice'
 import { countLabel, position } from './format'
+import { REPORT_FAVICON, REPORT_LOGO } from './html/brand'
 import { escapeHtml } from './html/escape'
 import { REPORT_STYLES } from './html/styles'
 import { markdownTable, markdownCell } from './markdown'
@@ -406,8 +407,8 @@ export function formatComparison(
   }
 
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escapeHtml(title)} · Report comparison</title><style>${REPORT_STYLES}</style>
-<h1>${escapeHtml(title)}</h1><p>${escapeHtml(versions)}</p>
+<title>${escapeHtml(title)} · Report comparison</title>${REPORT_FAVICON}<style>${REPORT_STYLES}</style>
+<h1>${REPORT_LOGO}${escapeHtml(title)}</h1><p>${escapeHtml(versions)}</p>
 ${checks.length ? table(limits, checks) : ''}
 <section id="sizes"><h2>Build comparison</h2>${table(measurements, sizes)}</section>
 ${details.join('')}

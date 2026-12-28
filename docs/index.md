@@ -2,6 +2,9 @@
 layout: home
 hero:
   name: MP Doctor
+  image:
+    src: /logo.svg
+    alt: MP Doctor
   text: Static analysis for mini programs
   tagline: Check runtime compatibility, package boundaries and file sizes before release.
   actions:

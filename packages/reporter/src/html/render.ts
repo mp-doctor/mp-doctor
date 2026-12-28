@@ -6,6 +6,7 @@ import {
   supportText,
   scriptContext,
 } from '../format'
+import { REPORT_FAVICON, REPORT_LOGO } from './brand'
 import controls from './controls.ts?inline'
 import { renderDependencies } from './dependencies'
 import { escapeHtml } from './escape'
@@ -128,9 +129,9 @@ export function renderHtmlReport(report: Report) {
   const data = JSON.stringify(report).replaceAll('<', '\\u003c')
 
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MP Doctor · Compatibility report</title><style>${REPORT_STYLES}</style>
+<title>MP Doctor · Compatibility report</title>${REPORT_FAVICON}<style>${REPORT_STYLES}</style>
 <header>
-<h1><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>MP Doctor</h1>
+<h1>${REPORT_LOGO}MP Doctor</h1>
 <div class="metadata"><strong>${escapeHtml(report.platform)}</strong><span>${countLabel(report.files, 'file')}</span>${targets.join('')}</div>
 </header>
 ${renderNavigation(Boolean(report.sizeAnalysis), packages, Boolean(dependencies.table), trace)}

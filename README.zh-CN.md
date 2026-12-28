@@ -1,8 +1,16 @@
+<div align="center">
+
+<img src="./docs/public/logo.svg" width="96" height="96" alt="MP Doctor" />
+
 # MP Doctor
+
+[mp-doctor.ntnyq.dev](https://mp-doctor.ntnyq.dev/zh/)
 
 [English](./README.md) | 简体中文
 
 [![CI](https://github.com/mp-doctor/mp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/mp-doctor/mp-doctor/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/mp-doctor.svg)](https://www.npmjs.com/package/mp-doctor)
+
+</div>
 
 MP Doctor 静态分析小程序构建产物，检查 JavaScript、正则表达式、样式和宿主 API 的兼容性。内置适配器均检查页面注册、页面跳转、本地组件、文件引用、分包依赖和包体积。微信适配器还检查废弃 API、WXS 语法和 Skyline 样式。
 

@@ -27,6 +27,19 @@ const script = 'Intl.x("café,example")\nconst next = 1'
 
 const marker = process.platform === 'win32' ? '&copy;' : '<mark>'
 
+async function expectReportLogo(page: Page) {
+  const icon = await page.locator('link[rel="icon"]').getAttribute('href')
+  const logo = page.locator('h1 img, header b img')
+
+  expect(icon).toMatch(/^data:image\/svg\+xml[;,]/)
+  expect(await logo.getAttribute('src')).toBe(icon)
+  expect(
+    await logo.evaluate(
+      image => image instanceof HTMLImageElement && image.naturalWidth,
+    ),
+  ).toBeGreaterThan(0)
+}
+
 async function openReport(feature = '=Marker,"café"') {
   const { root, outDir, file } = createProject()
 
@@ -102,6 +115,13 @@ it('combines case-insensitive search with severity filters and restores all find
   expect(await rules.allTextContents()).toStrictEqual(all)
   await choose(level, 'info')
   expect(await rules.allTextContents()).toStrictEqual(['js/window'])
+})
+
+it('embeds the same offline logo in the report heading and favicon', async () => {
+  const { page } = await openReport()
+
+  expect(await page.locator('h1').innerText()).toBe('MP Doctor')
+  await expectReportLogo(page)
 })
 
 it('exports filtered CSV rows, preserves Unicode text, quotes, and line breaks, and escapes formula prefixes', async () => {
@@ -238,6 +258,7 @@ it('renders the comparison with escaped finding paths and signed byte changes', 
   onTestFinished(() => page.close())
   expect(html.status).toBe(0)
   await page.setContent(html.stdout)
+  await expectReportLogo(page)
   expect(await page.locator('.changes .delta').innerText()).toBe('+8')
   expect(
     await page.locator('.changes .delta i').getAttribute('style'),
@@ -736,6 +757,7 @@ it('filters offline trend rows without interpreting build labels as markup', asy
 
   onTestFinished(() => page.close())
   await page.goto(pathToFileURL(path).href)
+  await expectReportLogo(page)
   expect(await page.locator('em').count()).toBe(0)
   expect(await page.locator('.column span').first().textContent()).toBe(
     '<em>revision</em>',

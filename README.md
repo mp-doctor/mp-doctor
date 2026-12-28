@@ -1,8 +1,16 @@
+<div align="center">
+
+<img src="./docs/public/logo.svg" width="96" height="96" alt="MP Doctor" />
+
 # MP Doctor
+
+[mp-doctor.ntnyq.dev](https://mp-doctor.ntnyq.dev/)
 
 English | [简体中文](./README.zh-CN.md)
 
 [![CI](https://github.com/mp-doctor/mp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/mp-doctor/mp-doctor/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/mp-doctor.svg)](https://www.npmjs.com/package/mp-doctor)
+
+</div>
 
 MP Doctor scans compiled mini program files for unsupported JavaScript, regular expressions, styles and host APIs. All built-in adapters check page registration, navigation, local components, file references, package boundaries and bundle size. WeChat checks also cover deprecated APIs, WXS syntax and Skyline styles.
 

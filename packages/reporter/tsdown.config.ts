@@ -6,6 +6,7 @@ export default defineConfig({
   dts: true,
   entry: 'src/index.ts',
   hash: false,
+  loader: { '.svg': 'dataurl' },
   plugins: [
     {
       async load(id) {

@@ -2,6 +2,9 @@
 layout: home
 hero:
   name: MP Doctor
+  image:
+    src: /logo.svg
+    alt: MP Doctor
   text: 小程序构建产物静态分析
   tagline: 在发布前检查兼容性、分包依赖和文件体积。
   actions:

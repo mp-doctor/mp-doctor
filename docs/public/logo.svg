@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>MP Doctor</title>
+  <defs>
+    <linearGradient id="jade" x1="20" y1="0" x2="108" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11C888"/>
+      <stop offset="1" stop-color="#007E79"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="32" fill="url(#jade)"/>
+  <g stroke="white" stroke-linecap="round">
+    <path stroke-width="10" d="M33 61v19a15.5 15.5 0 0 0 31 0V48a15.5 15.5 0 0 1 31 0v20"/>
+    <path stroke-width="8" d="M23 33h-1a4 4 0 0 0-4 4v9a15 15 0 0 0 30 0v-9a4 4 0 0 0-4-4h-1"/>
+    <path stroke-width="11" d="M24 31v4m18-4v4"/>
+  </g>
+  <circle cx="95" cy="81" r="20" fill="white"/>
+  <path stroke="#009B7C" stroke-width="6.5" stroke-linecap="round" d="M86 81h18m-9-9v18"/>
+</svg>

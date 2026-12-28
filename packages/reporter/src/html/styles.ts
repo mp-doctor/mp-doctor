@@ -20,7 +20,6 @@ header, .section-head, .toolbar, .metadata, h1, nav { display: flex; align-items
 header, .section-head { justify-content: space-between; gap: 1rem }
 h1, h2, h3, p { margin: 0 }
 h1 { font-size: 1.5rem; letter-spacing: -.045em; gap: .65rem }
-h1 svg { width: 34px; height: 34px; padding: 6px; background: var(--foreground); border-radius: 10px; stroke: white; fill: none; stroke-width: 2; stroke-linejoin: round }
 h2 { font-size: 1.2rem; line-height: 1.35; letter-spacing: -.035em; font-weight: 620 }
 h3 { font-size: 1rem; margin-top: 1.5rem; font-weight: 600; letter-spacing: -.02em }
 p { margin-top: .3rem; color: var(--subtle) }
